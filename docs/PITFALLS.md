@@ -21,6 +21,9 @@ Every real problem hit while building this, what caused it and what fixed it. Ne
 **One lane starved another for an hour.** The audio pipeline released the lock and re-acquired it within milliseconds for its next step, while the props lane polled every 15 s and never won. Ten prop renders queued up without a single run.
 *Fix:* a first-come-first-served queue: waiters hold ticket files that are refreshed every poll, and only the oldest live ticket may take a free lock. Lanes also hold the lock for a batch (up to about 30 minutes) instead of a single render.
 
+**The fix for the bug above caused a deadlock.** A lane took the lock from the command line, forgot to release it, and then asked again for its next step. Re-entry was now blocked, so the lane waited on itself for 75 minutes while nobody used the GPU, and every other lane queued behind it.
+*Fix:* a request from a lane that already holds the lock from another process now fails immediately with "already holds the lock; release first", instead of waiting or silently re-entering. A lock whose owner process has died is the first thing to check when a queue stalls.
+
 **Stopping a background job left its child waiting for the lock.** Killing the shell didn't kill the Python process blocked inside `acquire`, so its ticket stayed in the queue.
 *Fix:* stop the orphan by its PID and delete its ticket. Tickets also expire after 2 minutes without a refresh.
 
@@ -70,6 +73,11 @@ Every real problem hit while building this, what caused it and what fixed it. Ne
 
 **Look-dev that lies:** a 2700 K lamp with no white balance turned everything orange; a breakup map that was too coarse made gold glitter like sand; a fingerprint scan at full strength read as dusty plastic.
 *Fix:* balance to a tungsten white point, scale the wear maps to real sizes (prints about finger-sized), and keep scan strengths subtle.
+
+## Git
+
+**A push hung forever with no output.** Git's credential manager was waiting for a sign-in window that nobody could see from an agent's shell.
+*Fix:* use the already-signed-in GitHub CLI as the credential helper for that push: `git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push`. Always put a timeout on network commands that an agent runs.
 
 ## Downloads and installs
 
