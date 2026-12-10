@@ -90,3 +90,6 @@ Every real problem hit while building this, what caused it and what fixed it. Ne
 ## Voices
 
 The voice pitfalls are in [VOICE.md](VOICE.md#pitfalls).
+
+## Don't let the voice generator grade itself
+The same-voice gate used the TTS model's own speaker embedding. It scored eight lines 0.97–0.99 while a listener heard a different man on every line. An independent speaker model (ECAPA, speechbrain) told the truth at once: takes cloned from one approved clip scored 0.74–0.90 against it, and takes designed fresh from a text description scored 0.58 or lower. Judge identity with a model that didn't make the audio (method from the `voice-likeness-eval` skill), and anchor a character to one approved take instead of re-describing the voice on every line.
