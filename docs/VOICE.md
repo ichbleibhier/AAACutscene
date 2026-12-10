@@ -58,6 +58,12 @@ What the rounds found for the villain:
 
 **Measurement isn't quality.** The pipeline can prove a take has the right words and the right voice, but not that it's acted well. Keep the human A/B loop.
 
-## Reference atlas (in progress)
+**"Slow" and "quiet" in every direction make a plodding, fading voice.** Measured against real performances, the villain spoke at 2.9–3.5 syllables per second (the actors: 4.3–4.7). His voice dropped 15–17 dB at every phrase end (actors: 5–6 dB, heard as "out of breath"). 100% of his phrase ends fell (actors: 60–67%), and every pause was the same length at a comma. Direct "conversational pace, slowing only on the key word", vary the pause marks (a dash for a catch, an ellipsis for a loaded silence, placed before the key word), and ask for a voice that stays full to the end of each phrase.
 
-To give the take picker real targets, a private reference set of acclaimed game performances is being measured: older, accented, quietly menacing characters, real chuckles, and dying moments. It measures pace, pause spread, pitch range, sentence-end contours, loudness swings, breaths and laughs, rasp, and accent stability. The clips are used only for measurement: they're never cloned, imitated or published, and they're not in this repo. The derived target ranges feed the take scoring, so takes with TTS tells (even pacing, uniform pauses, flat sentence ends, no breaths) get penalised automatically.
+**Re-scoring can't fix a direction problem.** Adding the reference scores to take picking changed only 2 of 8 picks: every take of a line shared the same faults. Fix the direction, then pick.
+
+## Reference atlas
+
+To give the take picker real targets, a private reference set of acclaimed game performances is being measured: older, accented, quietly menacing characters, real chuckles, and dying moments. It measures pace, pause spread, pitch range, sentence-end contours, loudness swings, breaths and laughs, rasp, and accent stability. The clips are used only for measurement: they're never cloned, imitated or published, and they're not in this repo. The derived target ranges feed the take scoring, so takes with TTS tells (even pacing, uniform pauses, flat sentence ends, trailing off) get penalised automatically.
+
+The detectors for breaths, laughs and coughs failed a hand check (precision 10–25%), so they're reported but not scored. Clips with under 5 s of clear speech were excluded, which left 26 of 30. The references are 17–55 s excerpts and our takes are 4–10 s single lines, so metrics that grow with length (the longest pause, the loudness range) are biased against short takes, and their weights are kept low.
